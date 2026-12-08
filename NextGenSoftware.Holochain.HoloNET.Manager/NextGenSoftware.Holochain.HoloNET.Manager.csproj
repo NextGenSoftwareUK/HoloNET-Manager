@@ -111,7 +111,14 @@ The biggest HoloNET release since its original launch — a complete upgrade to 
 
   <ItemGroup>
     <None Remove="OASIS_hAPP\oasis.happ" />
+    <None Remove="OASIS_hAPP\happ-0.7.0\oasis.happ" />
   </ItemGroup>
+
+  <!-- A hApp is built for one Holochain version. With the 0.7.1 build, signals between agents don't arrive on 0.7.0. -->
+  <PropertyGroup>
+    <OasisHapp>OASIS_hAPP\oasis.happ</OasisHapp>
+    <OasisHapp Condition="'$(Embedded)' == 'true' And '$(EmbeddedHolochain)' == '0.7.0'">OASIS_hAPP\happ-0.7.0\oasis.happ</OasisHapp>
+  </PropertyGroup>
 
   <ItemGroup>
     <Page Remove="MainWindow - Copy.xaml" />
@@ -119,7 +126,7 @@ The biggest HoloNET release since its original launch — a complete upgrade to 
 
   <ItemGroup>
     <Content Include="HoloNET2.ico" />
-    <Content Include="OASIS_hAPP\oasis.happ">
+    <Content Include="$(OasisHapp)" Link="OASIS_hAPP\oasis.happ" PackagePath="content\OASIS_hAPP\oasis.happ;contentFiles\any\net10.0-windows7.0\OASIS_hAPP\oasis.happ">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
